@@ -25,6 +25,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Cairo',system
 .to .n{font-size:clamp(24px,6.4vw,34px);font-weight:800;color:var(--p);margin:0;line-height:1.35}
 .to .r{font-size:14px;font-weight:700;color:var(--t);margin:0}
 .only{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 16px;border:1.5px solid #42B3BF;border-radius:999px;font-size:14px;font-weight:800;color:#2f8a95;background:#f1fafb}
+.kid{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#6B3F8A;opacity:.9}
+.note{display:flex;gap:12px;align-items:center;border:1.5px dashed #805AA1;border-radius:16px;padding:12px 16px;margin:4px 0 18px;background:#faf7fc}
+.note b{display:block;font-size:14px;color:var(--p)}.note span{display:block;font-size:16px;font-weight:700;line-height:1.6}
 .only i{display:inline-block;width:7px;height:7px;background:#805AA1;transform:rotate(45deg)}
 .stage{position:relative;direction:ltr;width:calc(var(--w)*2);height:calc(var(--w)*1.4136);transition:transform 1.4s cubic-bezier(.6,.05,.25,1)}
 .book{position:absolute;inset:0;perspective:2200px}
@@ -103,6 +106,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Cairo',system
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#42B3BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div><div><b>الساعة</b><span>من 7:30 إلى 8:30 مساءً</span></div></div>
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#42B3BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>الموقع</b><span>روضة أضواء البيان الأهلية ٢ – حي المشهد</span></div></div>
   </div>
+  <div class="note"><div class="ic" style="border-color:#805AA1"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#805AA1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg></div><div><b>تنبيه</b><span>حرصًا على راحة الزوّار وسلامة المعروضات، نرجو التكرّم بعدم اصطحاب الأطفال.</span></div></div>
   <div class="close">بحضوركم تكتمل رحلتنا، وتزدان مرافئنا.</div>
   <div class="sig" id="sig"><b>مديرة المدرسة</b><span>أ. هنادي النني</span></div>
   <div class="acts">
@@ -127,7 +131,7 @@ function fitText(el,min){ let f=parseFloat(getComputedStyle(el).fontSize); while
 
 function paint(){
   const g = guest();
-  $('to').innerHTML = g ? `<p class="k">دعوة خاصة إلى</p><p class="n">${esc(g.t)} ${esc(g.n)}</p>${g.r?`<p class="r">${esc(g.r)}</p>`:''}` : `<p class="k">دعوة عامة</p><p class="n">لزوّار المعرض الكرام</p><span class="only"><i></i>موعد الزيارة من ٧:٣٠ إلى ٨:٣٠ مساءً<i></i></span>`;
+  $('to').innerHTML = g ? `<p class="k">دعوة خاصة إلى</p><p class="n">${esc(g.t)} ${esc(g.n)}</p>${g.r?`<p class="r">${esc(g.r)}</p>`:''}` : `<p class="k">دعوة عامة</p><p class="n">لزوّار المعرض الكرام</p><span class="only"><i></i>موعد الزيارة من ٧:٣٠ إلى ٨:٣٠ مساءً<i></i></span><p class="kid">نرجو التكرّم بعدم اصطحاب الأطفال</p>`;
   $('who').innerHTML = g ? `<div style="font-size:15px;font-weight:700;color:var(--p)">${esc(g.t)}</div><div style="font-size:24px;font-weight:800;line-height:1.4">${esc(g.n)}</div>${g.r?`<div style="font-size:14px;font-weight:700;color:var(--t)">${esc(g.r)}</div>`:''}` : `<div style="font-size:15px;font-weight:700;color:var(--p)">دعوة عامة</div><div style="font-size:24px;font-weight:800;line-height:1.4">لزوّار المعرض الكرام</div><span class="only"><i></i>موعد الزيارة من ٧:٣٠ إلى ٨:٣٠ مساءً<i></i></span>`;
   { const c=$('cv'); if(!c.dataset.spec) c.dataset.spec=c.src; c.src = g ? c.dataset.spec : c.dataset.gen; }
   { const u=$('inl'); if(!u.dataset.std) u.dataset.std=u.src; const alt=g&&g.sg; u.src = alt ? u.dataset.alt : u.dataset.std;
