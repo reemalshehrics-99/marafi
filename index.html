@@ -20,6 +20,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Cairo',system
 <style>
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 12px 120px;overflow:hidden}
 .ghost{position:absolute;font-weight:900;line-height:1;color:var(--p);opacity:.05;pointer-events:none;user-select:none}
+.maptip{position:relative;z-index:2;display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:7px 16px;min-height:38px;border:0;border-radius:999px;background:#6B3F8A;color:#fff;font:700 13.5px 'Cairo',sans-serif;cursor:pointer;box-shadow:0 6px 14px rgba(107,63,138,.22)}
+.maptip:focus-visible{outline:3px solid #42B3BF;outline-offset:3px}
 .to{text-align:center;margin-bottom:10px;min-height:1px}
 .to .k{font-size:15px;font-weight:700;color:var(--t);margin:0}
 .to .n{font-size:clamp(24px,6.4vw,34px);font-weight:800;color:var(--p);margin:0;line-height:1.35}
@@ -53,6 +55,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Cairo',system
 <section class="hero" id="hero">
   <div class="ghost" style="font-size:min(62vw,480px);top:2%;right:-8vw">ض</div>
   <div class="ghost" style="font-size:min(52vw,400px);bottom:8%;left:-6vw;color:#42B3BF">ن</div>
+  <button type="button" class="maptip" id="maptip"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>الموقع على الخريطة داخل «تفاصيل الدعوة»</span></button>
   <div class="to" id="to"></div>
   <div class="stage" id="stage">
     <div class="book bob">
@@ -161,6 +164,7 @@ function reset(){
   hero.scrollIntoView({behavior:'smooth'});
 }
 $('go').addEventListener('click', open);
+$('maptip').addEventListener('click', ()=>{ const wasOpen=opened; if(!opened) open(); setTimeout(()=>{ const m=document.querySelector('.map'); (m||$('det')).scrollIntoView({behavior:'smooth',block:'center'}); }, wasOpen?0:1300); });
 stage.addEventListener('click', open);
 $('again').addEventListener('click', ()=>{ reset(); setTimeout(open, 900); });
 addEventListener('resize', size);
