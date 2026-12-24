@@ -83,6 +83,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Cairo',system
 .ic{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid #42B3BF;display:grid;place-items:center}
 .row b{display:block;font-size:14px;color:var(--p)}
 .row span{display:block;font-size:18px;font-weight:800;line-height:1.45}
+.row a.map{display:inline-block;margin-top:4px;font-size:14px;font-weight:800;color:#2f8a95;text-decoration:underline;text-underline-offset:4px}
 .row small{display:block;font-size:14px;color:var(--t);font-weight:700}
 .close{font-size:21px;font-weight:800;color:var(--p);text-align:center;margin:20px 0 4px}
 .sig{text-align:center;margin:10px 0 18px}
@@ -101,11 +102,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 'Cairo',system
   <div class="info">
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#42B3BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><b>الموعد</b><span>الأحد، 27 ديسمبر 2026</span><small>الموافق ١٨ رجب ١٤٤٨هـ</small></div></div>
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#42B3BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></div><div><b>الساعة</b><span>6:15 مساءً</span></div></div>
-    <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#42B3BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>الموقع</b><span>روضة أضواء البيان الأهلية ٢ – حي المشهد</span></div></div>
+    <div class="row"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#42B3BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>الموقع</b><span>روضة أضواء البيان الأهلية ٢ – حي المشهد</span><a class="map" href="https://maps.google.com/?q=24.1105350,38.0464250" target="_blank" rel="noopener">افتح الموقع في الخرائط ↖</a></div></div>
   </div>
   <div class="close">بحضوركم تكتمل رحلتنا، وتزدان مرافئنا.</div>
   <div class="sig" id="sig"><b>مديرة المدرسة</b><span>أ. هنادي النني</span></div>
   <div class="acts">
+    <a class="pri" href="https://maps.google.com/?q=24.1105350,38.0464250" target="_blank" rel="noopener">الموقع على الخريطة</a>
     <a class="pri" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D9%85%D8%B9%D8%B1%D8%B6%20%C2%AB%D9%85%D8%B1%D8%A7%D9%81%D8%A6%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%C2%BB&dates=20261227T151500Z/20261227T171500Z&location=%D8%B1%D9%88%D8%B6%D8%A9%20%D8%A3%D8%B6%D9%88%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%20%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A%D8%A9%20%D9%A2%20%E2%80%93%20%D8%AD%D9%8A%20%D8%A7%D9%84%D9%85%D8%B4%D9%87%D8%AF" target="_blank" rel="noopener">أضف الموعد إلى التقويم</a>
     <button id="again" type="button">أعد فتح البطاقة</button>
   </div>
